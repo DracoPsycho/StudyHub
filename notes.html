@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice de Cursos - Tu Plataforma de Flashcards</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de Tailwind para el diseño -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-blue': '#1e40af', /* Azul fuerte principal */
+                        'secondary-yellow': '#facc15', /* Amarillo para acentos */
+                        'bg-light': '#f9fafb', /* Fondo muy claro */
+                        'card-bg': '#ffffff', /* Fondo de tarjeta */
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Importa la fuente Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        /* Estilo para las tarjetas de curso (enlaces) */
+        .course-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid transparent; /* Borde inicial transparente */
+        }
+        
+        /* Efecto al pasar el ratón */
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -5px rgba(30, 64, 175, 0.3), 0 4px 6px -2px rgba(30, 64, 175, 0.05); /* Sombra azul prominente */
+            border: 3px solid #60a5fa; /* Borde azul claro al hacer hover */
+        }
+
+        /* Estilo para el icono/emoji dentro de la tarjeta */
+        .card-icon {
+            font-size: 2.5rem; /* Tamaño grande para el emoji */
+            line-height: 1;
+            color: #1e40af;
+        }
+
+        /* Estilo para el separador en la tarjeta */
+        .separator {
+            height: 4px;
+            background-color: #facc15; /* Amarillo de acento */
+        }
+    </style>
+</head>
+<body class="bg-bg-light min-h-screen flex flex-col font-sans p-4 sm:p-8">
+
+    <!-- Encabezado y Navegación Principal -->
+    <header class="text-center mb-12 max-w-4xl mx-auto">
+        <div class="flex items-center justify-center mb-3">
+            <!-- Icono decorativo usando el color primario -->
+            <span class="text-4xl text-primary-blue mr-3">📚</span>
+            <h1 class="text-5xl font-extrabold text-primary-blue">Tu Centro de Estudio con Flashcards</h1>
+        </div>
+        <p class="text-xl text-gray-600 mt-2">Selecciona el curso o tema que deseas repasar para empezar a girar las tarjetas.</p>
+        <div class="h-1 bg-secondary-yellow w-24 mx-auto mt-4 rounded-full"></div>
+    </header>
+
+    <!-- Contenedor de la Cuadrícula de Cursos -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4">
+        <!-- Grid adaptable: 1 columna en móvil, 2 en tablet, 3 en escritorio -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- TARJETA 1: Matemáticas -->
+            <a href="curso-matematicas.html" class="course-card bg-card-bg rounded-2xl p-6 shadow-xl hover:shadow-2xl flex flex-col justify-between">
+                <div>
+                    <div class="card-icon mb-3">📐</div>
+                    <h2 class="text-2xl font-bold text-primary-blue mb-2">Matemáticas: Álgebra</h2>
+                    <div class="separator w-1/4 rounded-full mb-3"></div>
+                    <p class="text-gray-700 text-base">Conceptos clave y fórmulas esenciales de 4º de la ESO. ¡30 tarjetas para dominar los números!</p>
+                </div>
+                <div class="mt-4 text-right">
+                    <span class="inline-block bg-primary-blue text-white text-sm font-semibold py-1 px-4 rounded-full">
+                        30 Tarjetas
+                    </span>
+                </div>
+            </a>
+
+            <!-- TARJETA 2: Historia -->
+            <a href="curso-historia.html" class="course-card bg-card-bg rounded-2xl p-6 shadow-xl hover:shadow-2xl flex flex-col justify-between">
+                <div>
+                    <div class="card-icon mb-3">🏛️</div>
+                    <h2 class="text-2xl font-bold text-primary-blue mb-2">Historia Contemporánea</h2>
+                    <div class="separator w-1/4 rounded-full mb-3"></div>
+                    <p class="text-gray-700 text-base">Fechas, personajes y eventos cruciales desde el siglo XVIII hasta hoy. ¡45 tarjetas de repaso rápido!</p>
+                </div>
+                <div class="mt-4 text-right">
+                    <span class="inline-block bg-primary-blue text-white text-sm font-semibold py-1 px-4 rounded-full">
+                        45 Tarjetas
+                    </span>
+                </div>
+            </a>
+
+            <!-- TARJETA 3: Idiomas (Inglés) -->
+            <a href="curso-ingles.html" class="course-card bg-card-bg rounded-2xl p-6 shadow-xl hover:shadow-2xl flex flex-col justify-between">
+                <div>
+                    <div class="card-icon mb-3">🇬🇧</div>
+                    <h2 class="text-2xl font-bold text-primary-blue mb-2">Inglés: Vocabulario B2</h2>
+                    <div class="separator w-1/4 rounded-full mb-3"></div>
+                    <p class="text-gray-700 text-base">Amplía tu léxico para el nivel intermedio avanzado. Incluye 'phrasal verbs' y 'idioms'.</p>
+                </div>
+                <div class="mt-4 text-right">
+                    <span class="inline-block bg-primary-blue text-white text-sm font-semibold py-1 px-4 rounded-full">
+                        60 Tarjetas
+                    </span>
+                </div>
+            </a>
+
+            <!-- TARJETA 4: Ciencias (Biología) -->
+            <a href="curso-biologia.html" class="course-card bg-card-bg rounded-2xl p-6 shadow-xl hover:shadow-2xl flex flex-col justify-between">
+                <div>
+                    <div class="card-icon mb-3">🧬</div>
+                    <h2 class="text-2xl font-bold text-primary-blue mb-2">Biología: Genética</h2>
+                    <div class="separator w-1/4 rounded-full mb-3"></div>
+                    <p class="text-gray-700 text-base">Conceptos fundamentales de la herencia, ADN, ARN y mitosis. Perfecto para Bachillerato.</p>
+                </div>
+                <div class="mt-4 text-right">
+                    <span class="inline-block bg-primary-blue text-white text-sm font-semibold py-1 px-4 rounded-full">
+                        25 Tarjetas
+                    </span>
+                </div>
+            </a>
+
+            <!-- TARJETA 5: Economía (Referencia al original) -->
+            <a href="curso-economia.html" class="course-card bg-card-bg rounded-2xl p-6 shadow-xl hover:shadow-2xl flex flex-col justify-between">
+                <div>
+                    <div class="card-icon mb-3">💰</div>
+                    <h2 class="text-2xl font-bold text-primary-blue mb-2">Economía: 3º ESO</h2>
+                    <div class="separator w-1/4 rounded-full mb-3"></div>
+                    <p class="text-gray-700 text-base">El problema de la escasez, agentes económicos y sistemas. La base de la asignatura.</p>
+                </div>
+                <div class="mt-4 text-right">
+                    <span class="inline-block bg-primary-blue text-white text-sm font-semibold py-1 px-4 rounded-full">
+                        20 Tarjetas
+                    </span>
+                </div>
+            </a>
+            
+            <!-- TARJETA 6: Geografía -->
+            <a href="curso-geografia.html" class="course-card bg-card-bg rounded-2xl p-6 shadow-xl hover:shadow-2xl flex flex-col justify-between">
+                <div>
+                    <div class="card-icon mb-3">🌍</div>
+                    <h2 class="text-2xl font-bold text-primary-blue mb-2">Geografía: Climas</h2>
+                    <div class="separator w-1/4 rounded-full mb-3"></div>
+                    <p class="text-gray-700 text-base">Tipos de climas, factores y ecosistemas asociados. Repaso rápido y eficaz.</p>
+                </div>
+                <div class="mt-4 text-right">
+                    <span class="inline-block bg-primary-blue text-white text-sm font-semibold py-1 px-4 rounded-full">
+                        35 Tarjetas
+                    </span>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- Pie de página simple -->
+    <footer class="mt-12 text-center text-gray-500 text-sm">
+        <p>Hecho para ayudarte a estudiar mejor. ¡A girar esas tarjetas!</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHub - Home</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de Tailwind para usar la fuente Inter -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-dark': '#1e3a8a', // Azul oscuro (Estudio)
+                        'primary-light': '#3b82f6', // Azul brillante
+                        'card-bg': '#ffffff',
+                        'body-bg': '#f3f4f6', // Gris claro (Default)
+                        'timer-study': '#1e3a8a', // Azul oscuro para estudio
+                        'timer-break': '#10b981', // Verde esmeralda para descanso
+                        'break-bg-light': '#ecfdf5', // Verde muy claro para el fondo de descanso
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fuente Inter cargada desde Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* Aseguramos una transición suave al cambiar el color de fondo del body */
+        body {
+            transition: background-color 0.5s ease;
+        }
+
+        /* Estilo para el contenedor de enfoque que toma toda la pantalla */
+        #focus-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 50; /* Asegura que esté por encima de otros elementos */
+            background-color: transparent; /* Se controla con el color del body */
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        #focus-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+            /* AÑADIDO: Desenfoque para todo el contenido detrás del overlay */
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px); /* Para compatibilidad con navegadores WebKit */
+        }
+    </style>
+</head>
+<body class="bg-body-bg min-h-screen font-sans antialiased p-4 sm:p-8 flex flex-col">
+
+    <div class="max-w-6xl mx-auto w-full">
+
+        <!-- CABECERA PRINCIPAL Y TIEMPO (Permanece visible siempre) -->
+        <header class="mb-8 bg-white p-6 rounded-xl shadow-lg border-t-4 border-primary-light relative z-10">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-primary-dark mb-1">
+                👋 Hola, Estudiante
+            </h1>
+            <p class="text-gray-600 mb-4">Tu centro de control académico.</p>
+
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center text-sm">
+                <div id="current-date" class="text-gray-700 font-medium mb-2 sm:mb-0"></div>
+                <div id="current-time" class="text-primary-light font-bold text-xl"></div>
+            </div>
+        </header>
+
+        <!-- CONTENEDOR DE WIDGETS DEL TABLERO (Se oculta en modo enfoque) -->
+        <main id="dashboard-content" class="grid grid-cols-1 lg:grid-cols-3 gap-6 relative z-10">
+
+            <!-- Columna 1 & 2: Enlaces Rápidos y Tareas -->
+            <section class="lg:col-span-2 space-y-6">
+
+                <!-- ENLACES RÁPIDOS (Flashcards ahora apunta a flashcards.html) -->
+                <div class="bg-card-bg p-6 rounded-xl shadow-lg" id="links-card">
+                    <h2 class="text-2xl font-bold text-primary-dark mb-4 border-b pb-2">
+                        🔗 Enlaces Rápidos Esenciales
+                    </h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <!-- ENLACE DE FLASHCARDS ACTUALIZADO -->
+                        <a href="flashcards.html" class="flex flex-col items-center justify-center p-4 bg-indigo-50 hover:bg-indigo-100 transition duration-200 rounded-lg shadow-md group">
+                            <!-- Icono de Flashcards -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-600 group-hover:text-indigo-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <span class="mt-2 text-sm font-semibold text-gray-700 text-center">Flashcards</span>
+                        </a>
+                        <!-- Otros enlaces omitidos por brevedad pero restaurables si se necesita -->
+                        <a href="#" class="flex flex-col items-center justify-center p-4 bg-yellow-50 hover:bg-yellow-100 transition duration-200 rounded-lg shadow-md group">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-600 group-hover:text-yellow-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.409 9.58 5 8 5c-4 0-4 6-4 6v10h16V6c0-4.5-5-4.5-5-4.5z" />
+                            </svg>
+                            <span class="mt-2 text-sm font-semibold text-gray-700 text-center">Apuntes</span>
+                        </a>
+                        <a href="#" class="flex flex-col items-center justify-center p-4 bg-green-50 hover:bg-green-100 transition duration-200 rounded-lg shadow-md group">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600 group-hover:text-green-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <span class="mt-2 text-sm font-semibold text-gray-700 text-center">Calendario</span>
+                        </a>
+                        <a href="#" class="flex flex-col items-center justify-center p-4 bg-red-50 hover:bg-red-100 transition duration-200 rounded-lg shadow-md group">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-600 group-hover:text-red-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                            </svg>
+                            <span class="mt-2 text-sm font-semibold text-gray-700 text-center">Notificaciones</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- WIDGET DE TAREAS PENDIENTES (Mock) -->
+                <div class="bg-card-bg p-6 rounded-xl shadow-lg" id="tasks-card">
+                    <h2 class="text-2xl font-bold text-primary-dark mb-4 border-b pb-2">
+                        📝 Próximas Entregas
+                    </h2>
+                    <ul class="space-y-3">
+                        <li class="flex items-center justify-between bg-gray-50 p-3 rounded-lg border-l-4 border-primary-light">
+                            <span class="font-medium text-gray-800">Tarea 1: Ensayo de Historia</span>
+                            <span class="text-xs text-gray-500 font-semibold">Vence: Viernes</span>
+                        </li>
+                        <li class="flex items-center justify-between bg-gray-50 p-3 rounded-lg border-l-4 border-yellow-500">
+                            <span class="font-medium text-gray-800">Revisión: Proyecto de Ciencias</span>
+                            <span class="text-xs text-gray-500 font-semibold">Vence: Lunes</span>
+                        </li>
+                        <li class="flex items-center justify-between bg-gray-50 p-3 rounded-lg border-l-4 border-green-500">
+                            <span class="font-medium text-gray-800">Lectura: Capítulo 3 de Economía</span>
+                            <span class="text-xs text-gray-500 font-semibold">Completado</span>
+                        </li>
+                    </ul>
+                    <button class="mt-4 w-full bg-primary-light text-white font-semibold py-2 rounded-lg hover:bg-primary-dark transition duration-200 shadow-md">
+                        Ver Calendario Completo
+                    </button>
+                </div>
+            </section>
+
+            <!-- Columna 3: Concentración y Cita -->
+            <aside class="lg:col-span-1 space-y-6">
+
+                <!-- MÓDULO DE CONCENTRACIÓN (Diseño de tarjeta en el dashboard) -->
+                <div id="concentration-card-default" class="bg-primary-dark p-6 rounded-xl shadow-lg text-white">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Modo Concentración
+                    </h2>
+                    <p class="text-sm text-indigo-200 mb-4">
+                        Define tus tiempos para enfoque profundo o pausa regenerativa.
+                    </p>
+                    <div class="space-y-4">
+                        <!-- Personalización del Pomodoro de Estudio -->
+                        <div class="flex items-center space-x-2">
+                            <input 
+                                type="number" 
+                                id="study-minutes-input" 
+                                value="25" 
+                                min="1" 
+                                max="90" 
+                                class="w-16 p-2 rounded-lg text-center text-primary-dark font-semibold shadow-inner" 
+                                aria-label="Minutos de Estudio">
+                            <span class="text-sm">min</span>
+                            <button id="pomodoro-btn-card" class="flex-1 bg-white text-primary-dark font-semibold py-2 rounded-lg hover:bg-gray-200 transition duration-200">
+                                Iniciar Estudio
+                            </button>
+                        </div>
+                        
+                        <!-- Personalización del Descanso -->
+                        <div class="flex items-center space-x-2">
+                            <input 
+                                type="number" 
+                                id="break-minutes-input" 
+                                value="5" 
+                                min="1" 
+                                max="30" 
+                                class="w-16 p-2 rounded-lg text-center text-primary-dark font-semibold shadow-inner" 
+                                aria-label="Minutos de Descanso">
+                            <span class="text-sm">min</span>
+                            <button id="break-btn-card" class="flex-1 bg-white text-primary-dark font-semibold py-2 rounded-lg hover:bg-gray-200 transition duration-200">
+                                Iniciar Descanso
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CITA INSPIRADORA -->
+                <div id="quote-card" class="bg-card-bg p-6 rounded-xl shadow-lg border-l-4 border-yellow-500">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">
+                        🌟 Cita del Día
+                    </h3>
+                    <p id="daily-quote-text" class="italic text-gray-700">
+                        Cargando inspiración...
+                    </p>
+                    <p class="text-right mt-2 text-sm font-semibold text-primary-light">
+                        — <span id="daily-quote-author"></span>
+                    </p>
+                </div>
+
+                <!-- ENLACE ADICIONAL -->
+                <div class="bg-card-bg p-4 rounded-xl shadow-lg text-center" id="link-card">
+                    <a href="#" class="text-primary-light hover:text-primary-dark font-medium transition duration-200">
+                        Ir al Correo Institucional →
+                    </a>
+                </div>
+
+            </aside>
+        </main>
+    </div>
+
+    <!-- MÓDULO DE CONCENTRACIÓN GRANDE Y CENTRADO (Focus Overlay) -->
+    <div id="focus-overlay">
+        <div id="concentration-module-focus" class="w-full max-w-xl p-8 md:p-12 rounded-2xl shadow-2xl text-white transition-colors duration-500 bg-primary-dark">
+            
+            <!-- Contenido del temporizador (Modo Inicial o Running) -->
+            
+            <div id="timer-initial-state" class="text-center">
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Modo Concentración
+                </h2>
+                <p class="text-md text-indigo-200 mb-8">
+                    Selecciona tu ritmo: enfoque profundo o pausa regenerativa.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <!-- Los botones de selección aquí no son necesarios, ya que se activan desde la tarjeta del dashboard -->
+                </div>
+            </div>
+
+
+            <!-- Estado Activo: Display del Temporizador -->
+            <div id="timer-running-state" class="hidden text-center">
+                <h3 id="timer-title" class="text-3xl md:text-4xl font-extrabold mb-2"></h3>
+                <p id="timer-description" class="text-sm md:text-md text-indigo-200 mb-8"></p>
+                
+                <div id="timer-display" class="text-8xl md:text-9xl font-black mb-8 tracking-tighter">
+                    25:00
+                </div>
+
+                <div class="flex justify-center space-x-4">
+                    <button id="start-pause-btn" class="bg-green-500 text-white font-bold py-3 px-8 rounded-full hover:bg-green-600 transition duration-200 shadow-lg uppercase text-lg">
+                        INICIAR
+                    </button>
+                    <button id="reset-btn" class="bg-red-500 text-white font-bold py-3 px-8 rounded-full hover:bg-red-600 transition duration-200 shadow-lg uppercase text-lg">
+                        REINICIAR
+                    </button>
+                </div>
+                <button id="stop-switch-btn" class="mt-6 text-sm text-indigo-200 hover:text-white transition duration-200 underline">
+                    ← Volver al Tablero
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // --- VARIABLES Y CONFIGURACIÓN DEL TEMPORIZADOR ---
+        let timerInterval = null;
+        let isPaused = true;
+        let currentMode = 'study'; // 'study' o 'break'
+        let remainingTime = 25 * 60; 
+        
+        // El tiempo se calculará dinámicamente según el input del usuario.
+        
+        const studyPhrases = [
+            { title: "Concentración al Máximo", desc: "¡Elimina las distracciones y a por ello!" },
+            { title: "Enfoque Total", desc: "Cada minuto cuenta, ¡es tu momento de brillar!" },
+            { title: "Just Do It", desc: "La acción es la clave fundamental de todo éxito." },
+            { title: "Mente Activa", desc: "Dale caña a esos apuntes. ¡Tú puedes!" }
+        ];
+
+        const breakPhrases = [
+            { title: "Pausa Corta", desc: "Estira las piernas y descansa la vista. ¡Te lo has ganado!" },
+            { title: "Recarga Rápida", desc: "Relájate un poco antes de volver a la carga." },
+            { title: "Aire Fresco", desc: "Respiro breve para que la mente se despeje." },
+            { title: "Break Time!", desc: "Desconecta. Tu cerebro lo agradecerá." }
+        ];
+        
+        // --- TEMAS DE COLOR para el Body (todo menos el header) ---
+        const THEMES = {
+            default: { bodyBg: 'bg-body-bg' }, // Gris claro (Modo Estudio)
+            break: { bodyBg: 'bg-break-bg-light' } // Verde muy claro (Modo Descanso)
+        };
+
+
+        // --- REFERENCIAS DEL DOM ---
+        const dashboardContent = document.getElementById('dashboard-content');
+        const focusOverlay = document.getElementById('focus-overlay');
+        const focusModule = document.getElementById('concentration-module-focus');
+        
+        // Referencias dentro del módulo de enfoque
+        const initialEl = focusOverlay.querySelector('#timer-initial-state');
+        const runningEl = focusOverlay.querySelector('#timer-running-state');
+        const timerDisplay = document.getElementById('timer-display');
+        const timerTitle = document.getElementById('timer-title');
+        const timerDesc = document.getElementById('timer-description');
+        const startPauseBtn = document.getElementById('start-pause-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const stopSwitchBtn = document.getElementById('stop-switch-btn');
+        
+        // Referencias de los nuevos inputs de duración
+        const studyMinutesInput = document.getElementById('study-minutes-input');
+        const breakMinutesInput = document.getElementById('break-minutes-input');
+
+        const bodyEl = document.body;
+
+        // --- FUNCIONES DE TEMA Y VISTA ---
+        function applyTheme(themeName) {
+            const theme = THEMES[themeName];
+            if (!theme) return;
+
+            // Clases de fondo que debemos remover/añadir
+            const oldBodyBg = themeName === 'default' ? THEMES.break.bodyBg : THEMES.default.bodyBg;
+            
+            // Aplicar al Body
+            bodyEl.classList.remove(oldBodyBg);
+            bodyEl.classList.add(theme.bodyBg);
+        }
+        
+        // --- FUNCIONES DEL TEMPORIZADOR ---
+
+        function formatTime(totalSeconds) {
+            const minutes = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const seconds = (totalSeconds % 60).toString().padStart(2, '0');
+            return `${minutes}:${seconds}`;
+        }
+
+        function updateTimerDisplay() {
+            timerDisplay.textContent = formatTime(remainingTime);
+            // Actualiza el título del documento para notificar al usuario
+            document.title = `${formatTime(remainingTime)} | ${currentMode === 'study' ? 'Estudio' : 'Descanso'}`;
+        }
+
+        function getRandomPhrase(mode) {
+            const phrases = mode === 'study' ? studyPhrases : breakPhrases;
+            const index = Math.floor(Math.random() * phrases.length);
+            return phrases[index];
+        }
+
+        function startCountdown() {
+            timerInterval = setInterval(() => {
+                if (remainingTime > 0) {
+                    remainingTime--;
+                    updateTimerDisplay();
+                } else {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    isPaused = true;
+                    startPauseBtn.textContent = 'TERMINADO';
+                    startPauseBtn.disabled = true;
+                    
+                    // Muestra mensaje de finalización
+                    timerTitle.textContent = currentMode === 'study' ? "¡GRAN TRABAJO!" : "¡ES HORA DE VOLVER!";
+                    timerDesc.textContent = currentMode === 'study' ? "Tómate tu merecido descanso." : "El estudio te espera.";
+                }
+            }, 1000);
+        }
+
+        function startPauseTimer() {
+            if (isPaused) {
+                isPaused = false;
+                startPauseBtn.textContent = 'PAUSAR';
+                startPauseBtn.classList.remove('bg-green-500', 'hover:bg-green-600');
+                startPauseBtn.classList.add('bg-orange-500', 'hover:bg-orange-600');
+                startCountdown();
+            } else {
+                isPaused = true;
+                startPauseBtn.textContent = 'INICIAR';
+                startPauseBtn.classList.remove('bg-orange-500', 'hover:bg-orange-600');
+                startPauseBtn.classList.add('bg-green-500', 'hover:bg-green-600');
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function getDurationMinutes(mode) {
+            const defaultStudy = 25;
+            const defaultBreak = 5;
+            let durationMinutes = 0;
+
+            if (mode === 'study') {
+                const inputVal = parseInt(studyMinutesInput.value);
+                // Usamos el valor del input, con límites seguros
+                durationMinutes = (inputVal > 0 && inputVal <= 90) ? inputVal : defaultStudy; 
+            } else {
+                const inputVal = parseInt(breakMinutesInput.value);
+                // Usamos el valor del input, con límites seguros
+                durationMinutes = (inputVal > 0 && inputVal <= 30) ? inputVal : defaultBreak; 
+            }
+            return durationMinutes;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            isPaused = true;
+            
+            const durationMinutes = getDurationMinutes(currentMode);
+            remainingTime = durationMinutes * 60;
+
+            updateTimerDisplay();
+            startPauseBtn.textContent = 'INICIAR';
+            startPauseBtn.disabled = false;
+            startPauseBtn.classList.remove('bg-orange-500', 'hover:bg-orange-600');
+            startPauseBtn.classList.add('bg-green-500', 'hover:bg-green-600');
+            
+            // Restablecer la frase motivacional y reflejar el tiempo actual
+            const phrase = getRandomPhrase(currentMode);
+            timerTitle.textContent = `${phrase.title} (${durationMinutes} min)`;
+            timerDesc.textContent = phrase.desc;
+        }
+
+        function initializeTimer(mode) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            currentMode = mode;
+            isPaused = true;
+            
+            const durationMinutes = getDurationMinutes(mode);
+            remainingTime = durationMinutes * 60; // Establece el tiempo en segundos
+
+            // 1. OCULTAR EL DASHBOARD Y MOSTRAR EL OVERLAY DE ENFOQUE
+            dashboardContent.classList.add('hidden');
+            focusOverlay.classList.add('active'); // Ahora activa el blur!
+
+            // 2. CAMBIO VISUAL DE LA PÁGINA COMPLETA
+            if (mode === 'break') {
+                applyTheme('break');
+            } else {
+                applyTheme('default'); 
+            }
+            
+            // 3. Mostrar el estado de ejecución y ocultar el estado inicial (que se muestra por defecto)
+            initialEl.classList.add('hidden');
+            runningEl.classList.remove('hidden');
+            
+            // 4. Establecer color de fondo del MÓDULO DE ENFOQUE
+            const bgColor = mode === 'study' ? 'bg-timer-study' : 'bg-timer-break';
+            focusModule.className = 'w-full max-w-xl p-8 md:p-12 rounded-2xl shadow-2xl text-white transition-colors duration-500 ' + bgColor;
+
+            // 5. Poner título y descripción aleatorios y mostrar la duración real
+            const phrase = getRandomPhrase(mode);
+            timerTitle.textContent = `${phrase.title} (${durationMinutes} min)`;
+            timerDesc.textContent = phrase.desc;
+
+            // 6. Actualizar display del tiempo
+            updateTimerDisplay();
+            
+            // 7. Restablecer botón INICIAR
+            startPauseBtn.textContent = 'INICIAR';
+            startPauseBtn.disabled = false;
+            startPauseBtn.classList.remove('bg-orange-500', 'hover:bg-orange-600');
+            startPauseBtn.classList.add('bg-green-500', 'hover:bg-green-600');
+        }
+
+        function switchToInitialState() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            
+            // 1. OCULTAR EL OVERLAY Y MOSTRAR EL DASHBOARD
+            focusOverlay.classList.remove('active'); // Desactiva el blur
+            dashboardContent.classList.remove('hidden');
+            
+            // 2. Restablecer el tema de la página al estado predeterminado (Estudio/Dashboard)
+            applyTheme('default');
+
+            // 3. Restablecer el módulo de enfoque a su estado inicial para la próxima vez
+            initialEl.classList.remove('hidden');
+            runningEl.classList.add('hidden');
+            focusModule.className = 'w-full max-w-xl p-8 md:p-12 rounded-2xl shadow-2xl text-white transition-colors duration-500 bg-primary-dark';
+
+            document.title = 'Mi Tablero de Estudio y Concentración'; // Restablecer el título
+        }
+
+
+        // --- EVENT LISTENERS ---
+
+        // Asignamos los listeners a los botones del MÓDULO DE CONCENTRACIÓN en el dashboard (tarjeta de la derecha)
+        document.getElementById('pomodoro-btn-card').addEventListener('click', () => initializeTimer('study'));
+        document.getElementById('break-btn-card').addEventListener('click', () => initializeTimer('break'));
+        
+        // Listeners del Overlay
+        startPauseBtn.addEventListener('click', startPauseTimer);
+        resetBtn.addEventListener('click', resetTimer);
+        stopSwitchBtn.addEventListener('click', switchToInitialState);
+
+        // --- LÓGICA DE HORA Y FECHA (SE MANTIENE EN EL HEADER) y CITA ---
+
+        function updateTime() {
+            const now = new Date();
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = now.toLocaleDateString('es-ES', dateOptions);
+            const formattedTime = now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+            document.getElementById('current-date').textContent = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+            document.getElementById('current-time').textContent = formattedTime;
+        }
+
+        const inspirationalQuotes = [
+            { text: "El futuro pertenece a quienes creen en la belleza de sus sueños.", author: "Eleanor Roosevelt" },
+            { text: "Siempre parece imposible hasta que se hace.", author: "Nelson Mandela" },
+            { text: "La educación es el arma más poderosa que puedes usar para cambiar el mundo.", author: "Nelson Mandela" },
+            { text: "No cuentes los días, haz que los días cuenten.", author: "Muhammad Ali" },
+            { text: "Cree en ti mismo y en lo que eres. Sé consciente de que hay algo en tu interior que es más grande que cualquier obstáculo.", author: "Christian D. Larson" },
+            { text: "Si puedes soñarlo, puedes hacerlo.", author: "Walt Disney" },
+            { text: "El éxito es la suma de pequeños esfuerzos repetidos día tras día.", author: "Robert Collier" }
+        ];
+
+        function getDayOfYear(date) {
+            const start = new Date(date.getFullYear(), 0, 0);
+            const diff = (date - start) + ((start.getTimezoneOffset() - date.getTimezoneOffset()) * 60 * 1000);
+            const oneDay = 1000 * 60 * 60 * 24;
+            return Math.floor(diff / oneDay) - 1; 
+        }
+        
+        function setDailyQuote() {
+            const today = new Date();
+            const dayOfYear = getDayOfYear(today);
+            const quoteIndex = dayOfYear % inspirationalQuotes.length;
+            const quote = inspirationalQuotes[quoteIndex];
+            
+            document.getElementById('daily-quote-text').textContent = quote.text;
+            document.getElementById('daily-quote-author').textContent = quote.author;
+        }
+
+        // --- INICIALIZACIÓN ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateTime();
+            setDailyQuote();
+            setInterval(updateTime, 1000);
+            updateTimerDisplay(); // Asegurar que el display inicial esté en 25:00
+            
+            // Aseguramos que el overlay esté oculto al inicio.
+            focusOverlay.classList.remove('active');
+            runningEl.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>

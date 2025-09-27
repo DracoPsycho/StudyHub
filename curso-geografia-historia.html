@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHub - Geografia e Historia</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de Tailwind para el diseño (idéntica a la solicitada) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-blue': '#1e40af', /* Azul fuerte principal */
+                        'secondary-yellow': '#facc15', /* Amarillo para acentos */
+                        'bg-light': '#f9fafb', /* Fondo muy claro */
+                        'card-bg': '#ffffff', /* Fondo de tarjeta */
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Importa la fuente Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        /* Estilo para las tarjetas de curso (enlaces) */
+        .course-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid transparent; /* Borde inicial transparente */
+        }
+        
+        /* Efecto al pasar el ratón */
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -5px rgba(30, 64, 175, 0.3), 0 4px 6px -2px rgba(30, 64, 175, 0.05); /* Sombra azul prominente */
+            border: 3px solid #60a5fa; /* Borde azul claro al hacer hover */
+        }
+
+        /* Estilo para el icono/emoji dentro de la tarjeta */
+        .card-icon {
+            font-size: 2.5rem; /* Tamaño grande para el emoji */
+            line-height: 1;
+            color: #1e40af;
+        }
+
+        /* Estilo para el separador en la tarjeta */
+        .separator {
+            height: 4px;
+            background-color: #facc15; /* Amarillo de acento */
+        }
+    </style>
+</head>
+<body class="bg-bg-light min-h-screen flex flex-col font-sans p-4 sm:p-8">
+
+    <!-- Encabezado y Navegación Principal -->
+    <header class="text-center mb-12 max-w-4xl mx-auto">
+        <div class="flex items-center justify-center mb-3">
+            <!-- Icono decorativo usando el color primario: Globo y Columna clásica para Geografía e Historia -->
+            <span class="text-4xl text-primary-blue mr-3">🌎🏛️</span>
+            <h1 class="text-5xl font-extrabold text-primary-blue">Geografía e Historia: Repaso con Flashcards</h1>
+        </div>
+        <p class="text-xl text-gray-600 mt-2">Selecciona el tema de Geografía o Historia que deseas repasar. ¡A dominar el mundo y el pasado!</p>
+        <div class="h-1 bg-secondary-yellow w-24 mx-auto mt-4 rounded-full"></div>
+    </header>
+
+    <!-- Contenedor de la Cuadrícula de Cursos/Temas -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4">
+        <!-- Grid adaptable: 1 columna en móvil, 2 en tablet, 3 en escritorio -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- TARJETA 1: Economía (Tema solicitado) -->
+            <a href="flashcard-economia.html" class="course-card bg-card-bg rounded-2xl p-6 shadow-xl hover:shadow-2xl flex flex-col justify-between">
+                <div>
+                    <div class="card-icon mb-3">💰</div>
+                    <h2 class="text-2xl font-bold text-primary-blue mb-2">Los Fundamentos De La Economía</h2>
+                    <div class="separator w-1/4 rounded-full mb-3"></div>
+                    <p class="text-gray-700 text-base">Conceptos básicos de escasez, oferta, demanda y agentes económicos. Esencial para la comprensión social.</p>
+                </div>
+                <div class="mt-4 text-right">
+                    <span class="inline-block bg-primary-blue text-white text-sm font-semibold py-1 px-4 rounded-full">
+                        20 Tarjetas
+                    </span>
+                </div>
+            </a>
+
+            <!-- TARJETA 2: Historia Antigua -->
+            <a href="flashcard-grecia-roma.html" class="course-card bg-card-bg rounded-2xl p-6 shadow-xl hover:shadow-2xl flex flex-col justify-between">
+                <div>
+                    <div class="card-icon mb-3">🏛️</div>
+                    <h2 class="text-2xl font-bold text-primary-blue mb-2">Historia Antigua: Grecia y Roma</h2>
+                    <div class="separator w-1/4 rounded-full mb-3"></div>
+                    <p class="text-gray-700 text-base">Fechas, personajes y mitología de las civilizaciones clásicas. La cuna de nuestra cultura.</p>
+                </div>
+                <div class="mt-4 text-right">
+                    <span class="inline-block bg-primary-blue text-white text-sm font-semibold py-1 px-4 rounded-full">
+                        40 Tarjetas
+                    </span>
+                </div>
+            </a>
+
+            <!-- TARJETA 3: Geografía Física -->
+            <a href="flashcard-geofisica.html" class="course-card bg-card-bg rounded-2xl p-6 shadow-xl hover:shadow-2xl flex flex-col justify-between">
+                <div>
+                    <div class="card-icon mb-3">🗺️</div>
+                    <h2 class="text-2xl font-bold text-primary-blue mb-2">Geografía Física: Climas y Biomas</h2>
+                    <div class="separator w-1/4 rounded-full mb-3"></div>
+                    <p class="text-gray-700 text-base">Clasificación climática (Köppen), factores geográficos y principales ecosistemas del planeta.</p>
+                </div>
+                <div class="mt-4 text-right">
+                    <span class="inline-block bg-primary-blue text-white text-sm font-semibold py-1 px-4 rounded-full">
+                        35 Tarjetas
+                    </span>
+                </div>
+            </a>
+
+            <!-- TARJETA 4: Historia Contemporánea -->
+            <a href="flashcard-guerras.html" class="course-card bg-card-bg rounded-2xl p-6 shadow-xl hover:shadow-2xl flex flex-col justify-between">
+                <div>
+                    <div class="card-icon mb-3">📜</div>
+                    <h2 class="text-2xl font-bold text-primary-blue mb-2">Historia: La Edad Media</h2>
+                    <div class="separator w-1/4 rounded-full mb-3"></div>
+                    <p class="text-gray-700 text-base">Estructura social feudal, la influencia de la Iglesia y las Cruzadas. El período entre el 'antes' y el 'ahora'.</p>
+                </div>
+                <div class="mt-4 text-right">
+                    <span class="inline-block bg-primary-blue text-white text-sm font-semibold py-1 px-4 rounded-full">
+                        45 Tarjetas
+                    </span>
+                </div>
+            </a>
+
+            <!-- TARJETA 5: Geografía Humana -->
+            <a href="flashcard-poblacion.html" class="course-card bg-card-bg rounded-2xl p-6 shadow-xl hover:shadow-2xl flex flex-col justify-between">
+                <div>
+                    <div class="card-icon mb-3">👥</div>
+                    <h2 class="text-2xl font-bold text-primary-blue mb-2">Geografía Humana: Población Mundial</h2>
+                    <div class="separator w-1/4 rounded-full mb-3"></div>
+                    <p class="text-gray-700 text-base">Distribución demográfica, movimientos migratorios y el estudio de las pirámides de población.</p>
+                </div>
+                <div class="mt-4 text-right">
+                    <span class="inline-block bg-primary-blue text-white text-sm font-semibold py-1 px-4 rounded-full">
+                        30 Tarjetas
+                    </span>
+                </div>
+            </a>
+            
+            <!-- TARJETA 6: Historia Contemporánea (reforzando) -->
+            <a href="flashcard-sigloxix.html" class="course-card bg-card-bg rounded-2xl p-6 shadow-xl hover:shadow-2xl flex flex-col justify-between">
+                <div>
+                    <div class="card-icon mb-3">🚩</div>
+                    <h2 class="text-2xl font-bold text-primary-blue mb-2">Historia: Revoluciones del S. XIX</h2>
+                    <div class="separator w-1/4 rounded-full mb-3"></div>
+                    <p class="text-gray-700 text-base">La Revolución Francesa, el Imperio Napoleónico y las unificaciones (Italia y Alemania).</p>
+                </div>
+                <div class="mt-4 text-right">
+                    <span class="inline-block bg-primary-blue text-white text-sm font-semibold py-1 px-4 rounded-full">
+                        35 Tarjetas
+                    </span>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- Pie de página simple -->
+    <footer class="mt-12 text-center text-gray-500 text-sm">
+        <p>Hecho para ayudarte a estudiar mejor. ¡A dominar la historia y el mundo!</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHub - Economia</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de Tailwind para el diseño -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-blue': '#1e40af',
+                        'secondary-yellow': '#facc15',
+                        'bg-light': '#f9fafb',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Define la fuente Inter y el estilo de la tarjeta */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        /* Contenedor principal de la tarjeta para habilitar 3D */
+        .flashcard-container {
+            perspective: 1000px; /* Perspectiva para el efecto 3D */
+            height: 350px; /* Altura fija para el contenedor */
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* La tarjeta real, que girará */
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+            cursor: pointer;
+        }
+
+        /* Clase para girar la tarjeta */
+        .flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* Caras de la tarjeta */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden; /* Oculta la cara cuando está girada */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* Estilo específico de la cara trasera (respuesta) */
+        .card-back {
+            transform: rotateY(180deg);
+            background-color: #f0f9ff; /* Azul muy claro para la respuesta */
+            border: 3px solid #60a5fa;
+        }
+        
+        /* Estilo específico de la cara frontal (pregunta) */
+        .card-front {
+            background-color: #ffffff;
+            border: 3px solid #1e40af;
+        }
+
+        /* Estilo para los botones de navegación */
+        .nav-button {
+            transition: all 0.3s ease;
+        }
+        .nav-button:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-bg-light min-h-screen flex flex-col font-sans p-4">
+
+    <!-- Encabezado -->
+    <header class="text-center mb-8">
+        <h1 class="text-4xl font-extrabold text-primary-blue mb-2">🎓 Flashcards de Economía</h1>
+        <p class="text-xl text-gray-600">¡Repasa los 20 conceptos clave de 3º de la ESO!</p>
+    </header>
+
+    <!-- Contenedor Principal de la Aplicación -->
+    <main class="flex-grow flex items-center justify-center p-4">
+        <div class="w-full max-w-2xl">
+            <!-- Contador y Mensajes -->
+            <div class="flex justify-between items-center mb-6">
+                <p id="counter" class="text-lg font-semibold text-gray-700 bg-white py-1 px-3 rounded-full shadow-md border-2 border-gray-200">1 de 20</p>
+                <div id="statusMessage" class="text-sm font-medium text-green-700 opacity-0 transition-opacity duration-500">¡Gira para ver la respuesta!</div>
+            </div>
+
+            <!-- Contenedor de la Tarjeta Interactiva -->
+            <div class="flashcard-container">
+                <div id="flashcard" class="flashcard" onclick="flipCard()">
+                    <!-- Cara Frontal (Pregunta) -->
+                    <div id="card-front" class="card-face card-front">
+                        <p class="text-2xl font-bold text-primary-blue" id="question-text">Cargando pregunta...</p>
+                    </div>
+                    <!-- Cara Trasera (Respuesta) -->
+                    <div id="card-back" class="card-face card-back">
+                        <p class="text-xl text-gray-800" id="answer-text">Cargando respuesta...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles de Navegación -->
+            <div class="flex justify-center space-x-6 mt-8">
+                <!-- Botón Anterior -->
+                <button id="prev-btn" onclick="prevCard()" class="nav-button flex items-center bg-gray-300 text-gray-800 font-bold py-3 px-6 rounded-full hover:bg-gray-400 disabled:opacity-50 disabled:cursor-not-allowed">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    Anterior
+                </button>
+                <!-- Botón Siguiente -->
+                <button id="next-btn" onclick="nextCard()" class="nav-button flex items-center bg-primary-blue text-white font-bold py-3 px-6 rounded-full shadow-lg shadow-primary-blue/50 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed">
+                    Siguiente
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script de la Aplicación -->
+    <script>
+        const flashcards = [
+            { question: "Problema central de la Economía.", answer: "La **escasez** de recursos frente a las **necesidades ilimitadas** del ser humano." },
+            { question: "Concepto de Coste de Oportunidad", answer: "El valor de la **mejor alternativa a la que se renuncia** al tomar una decisión." },
+            { question: "Objetivo principal de las Familias (Agente Económico).", answer: "Buscar la **máxima satisfacción** o bienestar (consumo)." },
+            { question: "Objetivo principal de las Empresas (Agente Económico).", answer: "Obtener el **máximo beneficio** (producción)." },
+            { question: "Factor de Producción que incluye maquinaria y edificios.", answer: "El **Capital** (bienes producidos para producir)." },
+            { question: "Factor de Producción: Trabajo.", answer: "El **esfuerzo físico e intelectual** que las personas aportan al proceso productivo." },
+            { question: "Diferencia clave entre un Bien y un Servicio.", answer: "El Bien es **tangible** (se toca); el Servicio es **intangible** (una actividad)." },
+            { question: "Bienes que se usan para producir otros bienes.", answer: "**Bienes de Capital**." },
+            { question: "Actividades de extracción directa de recursos (agricultura, pesca, minería).", answer: "El **Sector Primario**." },
+            { question: "Actividades de transformación de materias primas (industria, construcción).", answer: "El **Sector Secundario**." },
+            { question: "Actividades de prestación de servicios (sanidad, turismo, educación).", answer: "El **Sector Terciario**." },
+            { question: "Sistema Económico basado en la propiedad privada y el mercado.", answer: "**Liberalismo o Capitalismo**." },
+            { question: "Sistema Económico donde el Estado planifica todas las decisiones.", answer: "**Planificación Centralizada o Socialismo**." },
+            { question: "¿Qué combina la Economía Mixta?", answer: "El **mercado libre** y una **intervención significativa del Estado**." },
+            { question: "Idea de Adam Smith sobre el beneficio social de la búsqueda individual de interés.", answer: "La **Mano Invisible**." },
+            { question: "Función principal del Estado en una Economía Mixta.", answer: "**Regular** mercados, proveer **servicios públicos** y **redistribuir** la renta." },
+            { question: "Indicador que mide el valor total de los bienes y servicios finales producidos en un país.", answer: "**Producto Interior Bruto (PIB)**." },
+            { question: "Fenómeno de Globalización: traslado de la producción buscando menores costes.", answer: "**Deslocalización Industrial**." },
+            { question: "Característica principal de las Empresas Multinacionales.", answer: "Tienen actividad **significativa en muchos países** a nivel mundial." },
+            { question: "Consideraciones que exige la Responsabilidad Social Corporativa (RSC).", answer: "Consideraciones **Sociales y ambientales**." },
+        ];
+
+        let currentIndex = 0;
+        let isFlipped = false;
+
+        const cardElement = document.getElementById('flashcard');
+        const questionTextElement = document.getElementById('question-text');
+        const answerTextElement = document.getElementById('answer-text');
+        const counterElement = document.getElementById('counter');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const statusMessage = document.getElementById('statusMessage');
+
+        /**
+         * Convierte el formato markdown de negrita (**) a etiquetas HTML <strong>.
+         * @param {string} text - El texto con formato **negrita**.
+         * @returns {string} El texto con formato <strong>negrita</strong>.
+         */
+        function formatMarkdown(text) {
+            // Reemplaza **texto** con <strong>texto</strong> usando una expresión regular
+            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        }
+
+        /**
+         * Renderiza la tarjeta actual en el DOM.
+         */
+        function renderCard() {
+            const currentCard = flashcards[currentIndex];
+            
+            // Actualiza el texto de pregunta y respuesta usando la función de formato
+            questionTextElement.innerHTML = formatMarkdown(currentCard.question);
+            answerTextElement.innerHTML = formatMarkdown(currentCard.answer);
+
+            // Actualiza el contador
+            counterElement.textContent = `${currentIndex + 1} de ${flashcards.length}`;
+
+            // Controla el estado de los botones
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === flashcards.length - 1;
+
+            // Asegura que la tarjeta esté en la posición inicial (no volteada)
+            unflipCard();
+        }
+
+        /**
+         * Voltea la tarjeta entre pregunta y respuesta.
+         */
+        function flipCard() {
+            isFlipped = !isFlipped;
+            if (isFlipped) {
+                cardElement.classList.add('flipped');
+                showMessage("¡Respuesta Correcta!", 'text-green-700');
+            } else {
+                cardElement.classList.remove('flipped');
+                showMessage("Piensa en la respuesta...", 'text-yellow-700');
+            }
+        }
+
+        /**
+         * Muestra un mensaje temporal de estado.
+         * @param {string} message - El mensaje a mostrar.
+         * @param {string} colorClass - La clase de color de texto de Tailwind.
+         */
+        function showMessage(message, colorClass) {
+            statusMessage.textContent = message;
+            statusMessage.className = `text-sm font-medium transition-opacity duration-300 ${colorClass} opacity-100`;
+            
+            // Oculta el mensaje después de 1.5 segundos
+            setTimeout(() => {
+                statusMessage.classList.replace('opacity-100', 'opacity-0');
+            }, 1500);
+        }
+
+        /**
+         * Asegura que la tarjeta no esté volteada.
+         */
+        function unflipCard() {
+            isFlipped = false;
+            cardElement.classList.remove('flipped');
+            showMessage("¡Gira para ver la respuesta!", 'text-gray-700');
+        }
+
+        /**
+         * Navega a la tarjeta anterior.
+         */
+        function prevCard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCard();
+            }
+        }
+
+        /**
+         * Navega a la tarjeta siguiente.
+         */
+        function nextCard() {
+            if (currentIndex < flashcards.length - 1) {
+                currentIndex++;
+                renderCard();
+            } else {
+                showMessage("¡Fin del repaso! Vuelve al principio.", 'text-red-700');
+            }
+        }
+
+        // Inicializa la aplicación cargando la primera tarjeta
+        window.onload = renderCard;
+
+    </script>
+
+</body>
+</html>
